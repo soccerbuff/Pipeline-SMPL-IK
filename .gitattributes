@@ -1,0 +1,2 @@
+models/smpl/SMPL_NEUTRAL.pkl filter=lfs diff=lfs merge=lfs -text
+*.b3d filter=lfs diff=lfs merge=lfs -text
