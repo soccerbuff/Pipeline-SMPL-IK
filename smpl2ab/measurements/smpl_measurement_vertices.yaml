@@ -81,7 +81,7 @@ ShoulderApose:
   - 0.0
   - 0.0
   face_idx: 11937
-  vertex_id: 6496
+  vertex_id: 3169
 ShoulderLeft:
   bc:
   - 0.0
