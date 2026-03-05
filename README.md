@@ -139,9 +139,51 @@ Note that this option only works with the BSM model. If you want to use your own
 
 ### Running AddBiomechanics locally
 
-If you want to run AddBiomechanics locally, you can download and install the source code from the [AddBiomechanics GitHub page](https://github.com/keenon/AddBiomechanics).
+This repository now includes helper scripts and documentation for running the AddBiomechanics engine locally using the SMPL2AddBiomechanics outputs.
 
-The script [AddBiomechanics/blob/main/server/engine/src/engine.py](https://github.com/keenon/AddBiomechanics/blob/main/server/engine/src/engine.py) runs the optimization given a folder of data.
+For a detailed guide, see `docs/RUN_ENGINE_LOCALLY.md`. The `scripts/README.md` file also summarizes the main commands.
+
+**One-time setup (recommended):**
+
+```bash
+# From the repo root
+bash scripts/setup_ik_pipeline.sh
+```
+
+This will:
+- Clone `AddBiomechanics/` (if missing)
+- Create the engine virtual environment under `AddBiomechanics/server/engine/venv`
+- Optionally set up an `opensim-cmd` conda environment
+
+**End-to-end pipeline (SMPL → engine input → AddBiomechanics):**
+
+1. **Generate SMPL2AddBiomechanics output** (subject folder with `_subject.json` and `trials/*.trc`):
+
+   ```bash
+   python smpl2ab/smpl2addbio.py -i models/bsm/sample_motion/01 -o OUT_addbio
+   ```
+
+2. **Prepare engine input** from that output:
+
+   ```bash
+   python scripts/prepare_engine_input.py -i OUT_addbio/OUT -o engine_input
+   ```
+
+3. **Run the full AddBiomechanics engine** (scaling, IK, dynamics, etc.; assumes the engine venv is set up):
+
+   ```bash
+   python scripts/run_addbio_engine.py -i engine_input
+   ```
+
+   Results (OpenSim models, IK `.mot`, etc.) will be written under `engine_input/osim_results/`.
+
+4. **Run only through kinematics / IK (skip later engine stages)**:
+
+   ```bash
+   python scripts/run_until_ik.py -i OUT_addbio/OUT
+   ```
+
+   This prepares `engine_input/` (if needed), runs the kinematics pass, and writes IK `.mot` files to `engine_input/osim_results/IK/` without invoking OpenSim ScaleTool.
 
 ## Running the code on your own data
 
