@@ -1,0 +1,13 @@
+meshes/
+site/node_modules
+build/
+dist/
+biomechanics_net.egg-info/
+.vscode/
+.mypy_cache/
+__pycache__
+test_dataset.db
+TODO
+.DS_Store
+/test_data
+.idea/
