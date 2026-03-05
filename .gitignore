@@ -1,8 +1,13 @@
 output/
-models/
+engine_input/
 *__pycache__/
 imgui.ini
 *.egg-info/
 *.zip
 *.json
 *.trc
+OUT/
+OUT_addbio/
+OUT_Test2_AddBio/
+input_custom_90fps/
+

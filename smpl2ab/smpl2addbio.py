@@ -7,7 +7,6 @@ import pickle
 import tqdm
 import yaml
 
-from smpl2ab.markers.smpl2osim import Smpl2osim
 from smpl2ab.markers.smpl_markers import SmplMarker
 from smpl2ab.measurements.measurements import BodyMeasurements
 from smpl2ab.utils.smpl_utils import SMPL, load_smpl_seq, smpl_model_fwd
@@ -103,11 +102,12 @@ def create_data_folder(subject_name, subject_trials, output_folder, osim_model_p
             from osso.utils.fit_osso import fit_osso
             print('Fitting OSSO model to the SMPL mesh...')
             # This fit will be used to deduce the personalized offset between the bones and the skin markers
-            fit_osso(seq_data, osso_folder, display=True)
+            fit_osso(seq_data, osso_folder, display=False)
             assert os.path.exists(osso_mesh_path), f'Could not find {osso_mesh_path}'
             assert os.path.exists(smpl_mesh_path), f'Could not find {smpl_mesh_path}'
 
         assert os.path.exists(osim_model_path), f'Could not find {osim_model_path}'
+        from smpl2ab.markers.smpl2osim import Smpl2osim
         sos = Smpl2osim.from_files(markers_dict, osim_model_path, osso_segmentation, marker_set_name=marker_set_name, rigging_method=rigging_method)   
         output_osim_path = os.path.join(subject_folder, 'bsm.osim')
         sos.generate_osim(smpl_mesh_path=smpl_mesh_path, osso_mesh_path=osso_mesh_path, output_osim_path=output_osim_path, display=display)

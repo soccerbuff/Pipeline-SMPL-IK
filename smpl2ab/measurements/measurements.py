@@ -5,8 +5,9 @@ import torch
 import trimesh
 import yaml
 import numpy as np
-import smplx
-import config as cg
+import smpl2ab.config as cg
+
+from smpl2ab.utils.smpl_utils import SMPL
 
 Tensor = NewType('Tensor', torch.Tensor)
 
@@ -27,8 +28,7 @@ class BodyMeasurements:
 
     @classmethod
     def from_smpl_params(cls, gender, betas, model_type='smpl', device='cpu'):
-        smpl= smplx.create(
-            model_path=cg.smpl_folder,
+        smpl = SMPL(
             gender=gender,
             num_betas=betas.shape[0],
             model_type=model_type
